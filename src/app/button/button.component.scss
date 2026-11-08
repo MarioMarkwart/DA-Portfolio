@@ -1,0 +1,74 @@
+﻿@use '../../styles.scss' as styles;
+
+@mixin button-animation($color: #3dcfb6) {
+	animation: slideText 2s linear infinite;
+
+	@keyframes slideText {
+		0% {
+			transform: translateX(0);
+		}
+		40% {
+			color: $color;
+		}
+		50% {
+			transform: translateX(-200%);
+			color: $color;
+		}
+		55%{
+			transform: translateY(100px)
+		}
+		60% {
+			transform: translateX(200%);
+			color: $color;
+		}
+		100% {
+			transform: translateX(0);
+		}
+	}
+}
+
+button {
+	position: relative;
+	padding: 13px 24px;
+	border: 2px solid white;
+	transition: border-color .1s ease;
+	border-radius: 25px;
+	background-color: transparent;
+	color: white;
+	font-size: 16px;
+	font-weight: 500;
+	cursor: pointer;
+	overflow: hidden;
+
+	display: flex;
+	align-items: center;
+	gap: 5px;
+
+	height: 48px;
+
+	img{
+		width: 10px;
+		height: 10px;
+	}
+
+	span {
+		position: relative;
+		transition:
+			transform 0.5s ease,
+			color 0.3s ease;
+		display: inline-block;
+	}
+
+	&:hover {
+		transition: border-color 0.5s ease;
+		border-color: styles.$mainHighlightColor;
+
+		span {
+			@include button-animation();
+
+			&:nth-child(n) {
+				animation-delay: calc(0.1s * (n - 1));
+			}
+		}
+	}
+}
