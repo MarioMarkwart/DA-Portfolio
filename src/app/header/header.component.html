@@ -1,13 +1,13 @@
 <div class="left">
-	<img
-		src="assets/img/buttons/switch-en-normal.png"
-		alt=""
-		id="language-switch"
-	/>
-
-	<div>About me</div>
-	<div>Skills</div>
-	<div>Projects</div>
+	<div class="language-switch" (click)="toggleLanguage()">
+		<div [class.active]="currentLang === 'en'">EN</div>
+		<div [class.active]="currentLang === 'de'">DE</div>
+	</div>
+	<div class="anchors">
+		<div>{{ translations[currentLang].about }}</div>
+		<div>{{ translations[currentLang].skills }}</div>
+		<div>{{ translations[currentLang].projects }}</div>
+	</div>
 </div>
 <div class="right">
 	<img id="img-outline" src="assets/img/name-outline-test.png" alt="" />
