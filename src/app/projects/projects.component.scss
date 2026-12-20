@@ -1,5 +1,33 @@
 ﻿@use "../../variables" as styles;
 
+:host {
+	display: block;
+	background-color: styles.$mainBackgroundColor;
+	// Seitenabstand wie im Design (ca. 180px bei 1920px Breite)
+	padding: 96px clamp(24px, 9.4vw, 180px);
+}
+
+.intro {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	margin-bottom: 48px;
+
+	h3 {
+		font-family: karla;
+		font-size: 24px;
+		letter-spacing: 0;
+	}
+
+	p {
+		max-width: 570px;
+		padding-block: 0;
+		font-family: karla;
+		font-size: 18px;
+		line-height: 1.5;
+	}
+}
+
 main {
 	display: flex;
 	gap: 72px;

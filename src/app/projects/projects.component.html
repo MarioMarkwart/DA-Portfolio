@@ -1,4 +1,11 @@
+@let t = lang.t().projects;
 <section>
+	<header class="intro">
+		<h3>{{ t.topic }}</h3>
+		<h1>{{ t.title }}</h1>
+		<p>{{ t.intro }}</p>
+	</header>
+
 	<main>
 		<div>
 			@for (project of projects; track project.name; let i = $index) {

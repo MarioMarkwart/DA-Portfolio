@@ -49,8 +49,19 @@ const en = {
 			'Feel free to contact me. I look forward to expanding on my previous knowledge.',
 	},
 	projects: {
+		topic: 'Portfolio',
+		title: 'Featured Projects',
+		intro: 'Explore a selection of my work here - Interact with projects to see my skills in action.',
 		modalAbout: 'What is this project about?',
 		next: 'Next project',
+		// ENTWURF: Beschreibungen bitte prüfen und an deine Umsetzung anpassen.
+		descriptions: {
+			join: 'Task manager inspired by the Kanban system. Create and organize tasks with drag and drop, assign contacts and set categories.',
+			pokedex:
+				'A Pokédex that loads its data from the PokéAPI. Browse the Pokémon, search by name and view the details of each one.',
+			elPolloLoco:
+				'A jump and run game in which you guide the character Pepe through the desert, collect coins and bottles, and fight chickens and the final boss.',
+		} as Record<string, string>,
 	},
 	testimonials: {
 		title: 'What my colleagues say about me',
@@ -140,8 +151,18 @@ const de: typeof en = {
 			'Melde dich gern bei mir. Ich freue mich darauf, mein bisheriges Wissen zu erweitern.',
 	},
 	projects: {
+		topic: 'Portfolio',
+		title: 'Ausgewählte Projekte',
+		intro: 'Hier findest du eine Auswahl meiner Arbeiten – probiere die Projekte aus und sieh meine Skills in Aktion.',
 		modalAbout: 'Worum geht es in diesem Projekt?',
 		next: 'Nächstes Projekt',
+		descriptions: {
+			join: 'Task-Manager nach dem Kanban-Prinzip. Aufgaben per Drag and Drop anlegen und organisieren, Kontakte zuweisen und Kategorien festlegen.',
+			pokedex:
+				'Ein Pokédex, der seine Daten aus der PokéAPI lädt. Die Pokémon durchblättern, nach Namen suchen und Details zu jedem einzelnen ansehen.',
+			elPolloLoco:
+				'Ein Jump-and-Run-Spiel, in dem du die Figur Pepe durch die Wüste steuerst, Münzen und Flaschen sammelst und gegen Hühner und den Endboss kämpfst.',
+		},
 	},
 	testimonials: {
 		title: 'Was meine Kollegen über mich sagen',
