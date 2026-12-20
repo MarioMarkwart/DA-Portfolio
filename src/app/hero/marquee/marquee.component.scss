@@ -9,6 +9,8 @@
 	height: 60px;
 	overflow: hidden;
 	background-color: rgba(255, 255, 255, 12%);
+	// weichzeichnen, was hinter dem Band liegt (z. B. die senkrechten Linien), wie in der Vorlage
+	backdrop-filter: blur(4px);
 	transform: rotate(-3deg);
 }
 

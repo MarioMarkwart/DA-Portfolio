@@ -105,9 +105,11 @@
 			margin-bottom: 8px;
 		}
 
+		// Die Linie läuft hinter dem Marquee-Band bis zum unteren Rand.
+		// Sie ist so lang, dass die Icons darüber und nicht unter dem ansteigenden Band sitzen.
 		.line {
 			width: 1px;
-			height: 160px;
+			height: 280px;
 			background: #fff;
 		}
 	}
