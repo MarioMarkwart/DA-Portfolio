@@ -3,6 +3,24 @@
 	<h1>Mario Markwart</h1>
 </div>
 <div class="buttons">
-	<app-button label="Check my work" (clicked)="checkWork()"></app-button>
-	<app-button label="Contact me" (clicked)="contact()"></app-button>
+	<app-button label="Check my work" link="#projects"></app-button>
+	<app-button label="Contact me" link="#contact"></app-button>
 </div>
+
+<a class="scroll-down" href="#about" aria-label="Scroll down">
+	<span class="pill">↓</span>
+	<span class="line"></span>
+</a>
+
+<div class="social">
+	<a class="mail" [href]="'mailto:' + contact.email">{{ contact.email }}</a>
+	<a [href]="contact.github" target="_blank" rel="noopener" aria-label="GitHub">
+		<img src="assets/img/contact/github.png" alt="GitHub" />
+	</a>
+	<a [href]="contact.linkedin" target="_blank" rel="noopener" aria-label="LinkedIn">
+		<img src="assets/img/contact/linkedin.png" alt="LinkedIn" />
+	</a>
+	<span class="line"></span>
+</div>
+
+<app-marquee></app-marquee>

@@ -32,7 +32,11 @@
 		display: flex;
 		gap: 24px;
 
-		div {
+		a {
+			position: relative;
+			color: inherit;
+			text-decoration: none;
+
 			&::after {
 				content: "";
 				transform: translateX(-50%);

@@ -14,28 +14,50 @@ h1 {
 }
 
 .carousel-wrapper {
+	--card-w: min(632px, 80vw);
+	--gap: 64px;
 	position: relative;
 	width: 100%;
+	height: 440px;
 	overflow: hidden;
 }
 
-.single-feedback-container {
-	display: flex;
-	gap: 64px;
-	padding: 20px;
-	overflow-x: auto;
-	scroll-behavior: smooth;
-	scroll-snap-type: x mandatory;
-	transition: all 0.3s ease;
+// Jede Karte liegt in der Mitte und wird um (offset * Kartenbreite) verschoben:
+// -1 = links, 0 = Mitte, 1 = rechts
+app-single-feedback {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: var(--card-w);
+	transform: translate(-50%, -50%)
+		translateX(calc(var(--offset, 0) * (var(--card-w) + var(--gap)))) scale(1);
+	transition: transform 0.4s ease, opacity 0.4s ease,
+		background-color 0.4s ease;
+}
 
-	&::-webkit-scrollbar {
-		display: none;
-	}
+.not-in-focus {
+	transform: translate(-50%, -50%)
+		translateX(calc(var(--offset, 0) * (var(--card-w) + var(--gap)))) scale(0.9);
+	background-color: styles.$mainBoxColor;
+	cursor: pointer;
+}
+
+// weiter entfernte Karten (bei mehr als 3 Einträgen) ausblenden
+.hidden {
+	opacity: 0;
+	pointer-events: none;
+}
+
+// Karte wechselt die Seite: ohne Slide, danach blendet sie wieder ein
+.jump {
+	transition: none;
+	opacity: 0;
 }
 
 .gradient-overlay {
 	position: absolute;
 	inset: 0;
+	pointer-events: none;
 	background: linear-gradient(
 		90deg,
 		#1c1c1c 0%,
@@ -43,22 +65,6 @@ h1 {
 		rgba(28, 28, 28, 0) 90%,
 		#1c1c1c 100%
 	);
-}
-
-app-single-feedback {
-	scroll-snap-align: center;
-	flex: 0 0 auto;
-}
-
-.carousel-spacer {
-	flex: 0 0 50%;
-	pointer-events: none;
-}
-
-.not-in-focus {
-	transform: scale(0.9);
-	transition: all 0.3s ease;
-	background-color: #3dcfb61a;
 }
 
 .button-container {
@@ -103,6 +109,7 @@ app-single-feedback {
 			height: 10px;
 			border-radius: 50%;
 			background-color: #fff;
+			cursor: pointer;
 			transition: background-color 0.3s ease;
 		}
 

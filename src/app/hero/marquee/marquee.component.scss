@@ -1,10 +1,11 @@
 .marquee-wrapper {
 	display: flex;
-	justify-content: center;
 	align-items: center;
 	position: absolute;
 	bottom: 100px;
-	width: 100%;
+	// etwas breiter als der Bildschirm, damit die gedrehten Ecken nicht sichtbar sind
+	left: -5%;
+	width: 110%;
 	height: 60px;
 	overflow: hidden;
 	background-color: rgba(255, 255, 255, 12%);
@@ -13,15 +14,16 @@
 
 .marquee {
 	display: flex;
-	width: fit-content;
+	width: max-content;
 	animation: marquee-animation 20s linear infinite;
 }
 
 .marquee-content {
 	display: flex;
-	width: 50%; // wichtig, damit 2x 50% == 100% und keine Lücke
+	flex: 0 0 auto;
 	align-items: center;
 	gap: 60px;
+	padding-right: 60px; // gleicher Abstand zwischen den beiden Listen wie zwischen den Einträgen
 	font-size: 32px;
 	font-family: Karla;
 	font-weight: 400;
@@ -34,6 +36,7 @@
 	}
 }
 
+// Es wird um genau eine Liste (= 50 % der Gesamtbreite) verschoben, dann beginnt der Loop von vorn
 @keyframes marquee-animation {
 	0% {
 		transform: translateX(0);

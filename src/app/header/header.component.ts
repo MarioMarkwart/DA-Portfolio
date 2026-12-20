@@ -8,7 +8,7 @@ import { Component } from '@angular/core';
   styleUrl: './header.component.scss',
 })
 export class HeaderComponent {
-  currentLang: 'de' | 'en' = 'de';
+  currentLang: 'de' | 'en' = 'en';
 
   // Das kleine Wörterbuch für die Übersetzungen
   translations = {

@@ -1,21 +1,13 @@
 <div class="marquee-wrapper">
 	<div class="marquee">
-		<!-- Duplizierte Liste für nahtlosen Loop -->
-		<div class="marquee-content">
-			@for (item of marqueeList; track item; let lastIdx = $last) {
-				<span>{{ item }}</span>
-				@if (!lastIdx) {
-					<img src="assets/img/buttons/radio-button-unchecked.png" />
+		<!-- Liste wird zweimal gerendert, damit die Animation nahtlos loopt -->
+		@for (copy of [1, 2]; track copy) {
+			<div class="marquee-content">
+				@for (item of marqueeList; track item) {
+					<span>{{ item }}</span>
+					<img src="assets/img/buttons/radio-button-unchecked.png" alt="" />
 				}
-			}
-		</div>
-		<div class="marquee-content">
-			@for (item of marqueeList; track item; let lastIdx = $last) {
-				<span>{{ item }}</span>
-				@if (!lastIdx) {
-					<img src="assets/img/buttons/radio-button-unchecked.png" />
-				}
-			}
-		</div>
+			</div>
+		}
 	</div>
 </div>

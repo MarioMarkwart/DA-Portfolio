@@ -1,4 +1,6 @@
 :host {
+	position: relative;
+	overflow: hidden;
 	background: linear-gradient(
 		45deg,
 		#1c1c1c 40%,
@@ -38,10 +40,75 @@
 		flex-direction: row;
 		gap: 48px;
 	}
+
+	// Scroll-Pfeil unten links
+	.scroll-down {
+		position: absolute;
+		left: 96px;
+		bottom: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-decoration: none;
+
+		.pill {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 36px;
+			height: 60px;
+			border: 1px solid #3dcfb6;
+			border-radius: 20px;
+			color: #3dcfb6;
+			font-size: 20px;
+			transition: background-color 0.2s ease;
+		}
+
+		.line {
+			width: 1px;
+			height: 160px;
+			background: #3dcfb6;
+		}
+
+		&:hover .pill {
+			background-color: rgba(61, 207, 182, 0.2);
+		}
+	}
+
+	// E-Mail (senkrecht) und Social-Icons rechts
+	.social {
+		position: absolute;
+		right: 96px;
+		bottom: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 16px;
+
+		a {
+			display: flex;
+			transition: opacity 0.2s ease;
+
+			&:hover {
+				opacity: 0.7;
+			}
+		}
+
+		.mail {
+			writing-mode: vertical-rl;
+			transform: rotate(180deg);
+			color: #fff;
+			font-family: "karla";
+			font-size: 16px;
+			letter-spacing: 0.05em;
+			text-decoration: none;
+			margin-bottom: 8px;
+		}
+
+		.line {
+			width: 1px;
+			height: 160px;
+			background: #fff;
+		}
+	}
 }
-// app-marquee {
-// 	position: absolute;
-// 	width: calc(100% + 3px);
-// 	overflow-x:hidden;
-// 	z-index: 100;
-// }

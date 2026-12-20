@@ -1,19 +1,16 @@
 <h1>What my colleagues say about me</h1>
 
 <div class="carousel-wrapper">
-	<div class="single-feedback-container" #carousel>
-		<div class="carousel-spacer"></div>
-
-		@for (testimonial of testimonials; track $index) {
-		<app-single-feedback
-			#card
-			[class.not-in-focus]="$index !== activeIndex"
-			[testimonial]="testimonial"
-		></app-single-feedback>
-		}
-
-		<div class="carousel-spacer"></div>
-	</div>
+	@for (testimonial of testimonials; track $index) {
+	<app-single-feedback
+		[class.not-in-focus]="offsets[$index] !== 0"
+		[class.hidden]="offsets[$index] > 1 || offsets[$index] < -1"
+		[class.jump]="jumping[$index]"
+		[style.--offset]="offsets[$index]"
+		[testimonial]="testimonial"
+		(click)="goTo($index)"
+	></app-single-feedback>
+	}
 	<div class="gradient-overlay"></div>
 </div>
 
@@ -22,7 +19,11 @@
 
 	<div class="dots">
 		@for (testimonial of testimonials; track $index) {
-		<div class="dot" [class.marked]="$index === activeIndex"></div>
+		<div
+			class="dot"
+			[class.marked]="$index === activeIndex"
+			(click)="goTo($index)"
+		></div>
 		}
 	</div>
 

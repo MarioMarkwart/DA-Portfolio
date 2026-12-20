@@ -1,11 +1,4 @@
-import {
-	Component,
-	ViewChild,
-	ViewChildren,
-	ElementRef,
-	QueryList,
-	AfterViewInit,
-} from '@angular/core';
+import { Component } from '@angular/core';
 import { SingleFeedbackComponent } from './single-feedback/single-feedback.component';
 
 @Component({
@@ -15,65 +8,75 @@ import { SingleFeedbackComponent } from './single-feedback/single-feedback.compo
 	templateUrl: './testimonials.component.html',
 	styleUrl: './testimonials.component.scss',
 })
-export class TestimonialsComponent implements AfterViewInit {
-	@ViewChild('carousel') carousel!: ElementRef;
-	@ViewChildren('card', { read: ElementRef }) cards!: QueryList<ElementRef>;
-
+export class TestimonialsComponent {
 	activeIndex = 0;
+
+	/** Position jeder Karte relativ zur aktiven: -1 = links, 0 = Mitte, 1 = rechts */
+	offsets: number[] = [];
+
+	/** true = Karte springt gerade auf die andere Seite (ohne Slide-Animation) */
+	jumping: boolean[] = [];
 
 	testimonials = [
 		{
-			author: 'John Doe and his really long name',
-			relation: 'Former Colleague',
-			text: 'This is a great service! Highly recommend.',
-		},
-		{
-			author: 'Lukas M.',
+			author: 'H. Janisch',
 			relation: 'Team Partner',
-			text: 'Lukas has proven to be a reliable group partner. His technical skills and proactive approach were crucial to the success of our project.',
+			text: 'Mario has proven to be a reliable group partner. His technical skills and proactive approach were crucial to the success of our project.',
 		},
 		{
-			author: 'J. Schmitt',
+			author: 'A. Fischer',
+			relation: 'Team Partner',
+			text: "I had the good fortune of working with Mario in a group project at the Developer Akademie that involved a lot of effort. He always stayed calm, cool, and focused, and made sure our team was set up for success. He's super knowledgeable, easy to work with, and I'd happily work with him again given the chance.",
+		},
+		{
+			author: 'T. Schulz',
 			relation: 'Frontend Developer',
-			text: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Culpa qui cumque laboriosam aut hic sequi veritatis dicta est saepe rerum molestias dolores sit, quae fugiat eum, a doloremque repudiandae? Tempore asperiores iste dolorem temporibus! Aliquid nisi architecto doloremque eligendi nemo repellat. Atque laboriosam odit ratione iusto iure amet accusamus ipsum quis? Rerum sapiente quaerat nemo, dolorum amet maxime, voluptate, optio dolore accusantium impedit adipisci inventore enim quam odio ab numquam. Dignissimos veniam aliquam repudiandae consectetur optio vero, corrupti quos inventore accusamus facilis ab? Non molestias optio corrupti incidunt consectetur? Quaerat incidunt neque doloribus. Tempora voluptate qui, repellat quisquam nesciunt ipsa quibusdam impedit quasi eligendi perferendis sunt doloribus nulla? Mollitia ipsum eius doloribus id eum voluptas aliquid neque suscipit culpa odit? Optio repellat laborum, consequatur vel delectus doloribus ratione eligendi repudiandae eveniet corporis, tenetur est consequuntur veritatis dolorem consectetur, iste assumenda atque nobis nesciunt autem iusto. Recusandae totam at fugit quae, ullam quo facilis minima temporibus itaque quibusdam iusto suscipit magnam vero libero molestiae repellendus. Beatae quia, est corporis suscipit libero laudantium ad consequuntur asperiores fugiat recusandae tempora repudiandae assumenda aspernatur quos sed dolorum, eveniet aut, iure doloribus ea. Mollitia expedita et eum explicabo provident fugit laborum voluptate odio ad beatae nisi accusamus omnis fuga, molestiae doloremque ullam sed temporibus, harum voluptatibus assumenda totam. Fuga ratione in aspernatur voluptatem unde tempora quae? Vel pariatur libero, hic incidunt itaque explicabo deserunt provident dolorem odio nemo ea impedit corrupti. Cumque tempore nihil repudiandae dolorum architecto? Rem exercitationem dolor, ullam ratione corporis quidem, obcaecati nulla beatae sequi, non blanditiis at unde! Cumque mollitia saepe itaque, magni deserunt blanditiis ullam magnam placeat sint ipsam. Natus dolore numquam quidem vero minima doloribus, incidunt unde quas dolor? Illum veritatis aperiam laudantium. Nam eaque dolore facilis excepturi repellendus deleniti sequi ullam exercitationem voluptas quidem modi suscipit dolor recusandae alias rerum vel atque, praesentium eius totam cumque mollitia. Itaque iure tempora repellendus est obcaecati illo rem sed corporis expedita ratione fugiat architecto nesciunt aperiam, soluta eaque ducimus iste reprehenderit error quidem accusamus asperiores. Tempora itaque impedit, nobis perferendis natus quos voluptas placeat doloremque id officia minus asperiores voluptate maxime quae nostrum earum rem non quibusdam exercitationem laboriosam! Delectus placeat libero, illum deserunt quas, iure dolores saepe doloremque autem cum consequatur eum laborum corrupti quibusdam deleniti eveniet minus esse nesciunt fuga excepturi voluptatibus minima sequi? Commodi explicabo voluptas illo cupiditate eos asperiores alias quibusdam, sunt nisi et inventore repellendus accusantium rerum quasi numquam voluptatem ipsam! Dolorum incidunt dolores sit reiciendis animi assumenda non quia eaque reprehenderit, repellendus tempore cumque odit autem repudiandae eius unde. Libero quas beatae assumenda, odio, doloribus enim, atque delectus excepturi dignissimos non aperiam necessitatibus cupiditate. Maxime quasi accusamus inventore, enim quis, magnam dignissimos nam temporibus nobis incidunt commodi. Est, amet culpa, maxime quas tenetur aut possimus sequi ea repudiandae ullam autem magni iusto. Doloribus, iure nemo, debitis quaerat excepturi eveniet laboriosam non explicabo eum in corporis saepe tempore asperiores, quisquam repellat recusandae consequuntur! Repellendus debitis nemo facilis, eligendi fugit pariatur tempora excepturi quis, aperiam ad autem?lLukas has proven to be a reliable group partner. His technical skills and proactive approach were crucial to the success of our project.',
+			text: 'Our project benefited enormously from Mario’s efficient way of working.',
 		},
 	];
 
-	ngAfterViewInit() {
-		this.scrollToActive();
+	constructor() {
+		this.offsets = this.calcOffsets();
+		this.jumping = this.testimonials.map(() => false);
 	}
 
 	prev() {
-		this.activeIndex =
-			this.activeIndex === 0
-				? this.testimonials.length - 1
-				: this.activeIndex - 1;
-		this.scrollToActive();
+		this.setActive(this.activeIndex - 1);
 	}
 
 	next() {
-		this.activeIndex =
-			this.activeIndex === this.testimonials.length - 1
-				? 0
-				: this.activeIndex + 1;
-		this.scrollToActive();
+		this.setActive(this.activeIndex + 1);
 	}
 
-	scrollToActive() {
-		const container = this.carousel.nativeElement;
-		const cardList = this.cards.toArray();
-		const card = cardList[this.activeIndex];
+	goTo(index: number) {
+		if (index !== this.activeIndex) this.setActive(index);
+	}
 
-		if (container && card) {
-			const containerRect = container.getBoundingClientRect();
-			const cardRect = card.nativeElement.getBoundingClientRect();
-			const offset =
-				cardRect.left -
-				containerRect.left -
-				container.offsetWidth / 2 +
-				cardRect.width / 2;
+	/**
+	 * Abstand jeder Karte zur aktiven Karte im Kreis (Modulo).
+	 * So ist links vom ersten immer das letzte und rechts vom letzten immer das erste.
+	 */
+	private calcOffsets(): number[] {
+		const n = this.testimonials.length;
+		return this.testimonials.map((_, i) => {
+			let diff = (i - this.activeIndex + n) % n;
+			if (diff > n / 2) diff -= n;
+			return diff;
+		});
+	}
 
-			container.scrollBy({ left: offset, behavior: 'smooth' });
-		}
+	private setActive(index: number) {
+		const n = this.testimonials.length;
+		this.activeIndex = (index + n) % n;
+
+		const newOffsets = this.calcOffsets();
+		// Karten, die von einer Seite auf die andere wechseln, nicht quer über den Bildschirm gleiten lassen
+		this.jumping = newOffsets.map(
+			(offset, i) => Math.abs(offset - this.offsets[i]) > 1,
+		);
+		this.offsets = newOffsets;
+
+		// danach Animation wieder aktivieren (die gesprungene Karte blendet dann ein)
+		setTimeout(() => (this.jumping = this.jumping.map(() => false)), 50);
 	}
 }

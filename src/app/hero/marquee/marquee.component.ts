@@ -9,8 +9,9 @@ import { Component } from '@angular/core';
 })
 export class MarqueeComponent {
 	marqueeList: string[] = [
-		'Work from Remote',
-		'Based in Fischerbach',
+		'Available for remote work',
 		'Frontend Developer',
+		'Based in Fischerbach',
+		'Open to work',
 	];
 }
