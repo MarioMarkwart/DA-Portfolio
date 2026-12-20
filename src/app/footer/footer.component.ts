@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CONTACT } from '../shared/contact-data';
+import { LanguageService } from '../i18n/language.service';
 
 @Component({
 	standalone: true,
@@ -10,4 +11,5 @@ import { CONTACT } from '../shared/contact-data';
 })
 export class FooterComponent {
 	contact = CONTACT;
+	lang = inject(LanguageService);
 }

@@ -1,10 +1,11 @@
+@let t = lang.t();
 <div class="title">
-	<h2>Frontend Developer</h2>
+	<h2>{{ t.hero.role }}</h2>
 	<h1>Mario Markwart</h1>
 </div>
 <div class="buttons">
-	<app-button label="Check my work" link="#projects"></app-button>
-	<app-button label="Contact me" link="#contact"></app-button>
+	<app-button [label]="t.hero.checkWork" link="#projects"></app-button>
+	<app-button [label]="t.hero.contact" link="#contact"></app-button>
 </div>
 
 <a class="scroll-down" href="#about" aria-label="Scroll down">

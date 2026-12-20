@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { SingleFeedbackComponent } from './single-feedback/single-feedback.component';
+import { LanguageService } from '../i18n/language.service';
 
 @Component({
 	standalone: true,
@@ -9,6 +10,8 @@ import { SingleFeedbackComponent } from './single-feedback/single-feedback.compo
 	styleUrl: './testimonials.component.scss',
 })
 export class TestimonialsComponent {
+	lang = inject(LanguageService);
+
 	activeIndex = 0;
 
 	/** Position jeder Karte relativ zur aktiven: -1 = links, 0 = Mitte, 1 = rechts */
@@ -17,23 +20,10 @@ export class TestimonialsComponent {
 	/** true = Karte springt gerade auf die andere Seite (ohne Slide-Animation) */
 	jumping: boolean[] = [];
 
-	testimonials = [
-		{
-			author: 'H. Janisch',
-			relation: 'Team Partner',
-			text: 'Mario has proven to be a reliable group partner. His technical skills and proactive approach were crucial to the success of our project.',
-		},
-		{
-			author: 'A. Fischer',
-			relation: 'Team Partner',
-			text: "I had the good fortune of working with Mario in a group project at the Developer Akademie that involved a lot of effort. He always stayed calm, cool, and focused, and made sure our team was set up for success. He's super knowledgeable, easy to work with, and I'd happily work with him again given the chance.",
-		},
-		{
-			author: 'T. Schulz',
-			relation: 'Frontend Developer',
-			text: 'Our project benefited enormously from Mario’s efficient way of working.',
-		},
-	];
+	/** Die Referenzen in der aktiven Sprache (Texte stehen in i18n/translations.ts) */
+	get testimonials() {
+		return this.lang.t().testimonials.items;
+	}
 
 	constructor() {
 		this.offsets = this.calcOffsets();

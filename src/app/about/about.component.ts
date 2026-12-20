@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { InfoboxComponent } from '../shared/infobox/infobox.component';
+import { LanguageService } from '../i18n/language.service';
 
 @Component({
 	standalone: true,
@@ -8,4 +9,6 @@ import { InfoboxComponent } from '../shared/infobox/infobox.component';
 	templateUrl: './about.component.html',
 	styleUrl: './about.component.scss',
 })
-export class AboutComponent {}
+export class AboutComponent {
+	lang = inject(LanguageService);
+}

@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
+import { LanguageService } from '../i18n/language.service';
+
 @Component({
 	standalone: true,
 	selector: 'app-contact',
@@ -8,6 +10,8 @@ import { FormsModule, NgForm } from '@angular/forms';
 	styleUrl: './contact.component.scss',
 })
 export class ContactComponent {
+	lang = inject(LanguageService);
+
 	contactData = { name: '', email: '', message: '', privacy: false };
 
 	onSubmit(ngForm: NgForm) {

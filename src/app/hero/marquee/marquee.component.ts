@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { LanguageService } from '../../i18n/language.service';
 
 @Component({
 	standalone: true,
@@ -8,10 +9,9 @@ import { Component } from '@angular/core';
 	styleUrl: './marquee.component.scss',
 })
 export class MarqueeComponent {
-	marqueeList: string[] = [
-		'Available for remote work',
-		'Frontend Developer',
-		'Based in Fischerbach',
-		'Open to work',
-	];
+	private lang = inject(LanguageService);
+
+	get marqueeList(): string[] {
+		return this.lang.t().marquee;
+	}
 }

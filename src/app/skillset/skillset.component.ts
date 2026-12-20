@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
-import { InfoboxComponent } from "../shared/infobox/infobox.component";
+import { Component, inject } from '@angular/core';
+import { InfoboxComponent } from '../shared/infobox/infobox.component';
 import { SkillItemComponent } from '../skills/skill-item/skill-item.component';
+import { LanguageService } from '../i18n/language.service';
 
 @Component({
 	standalone: true,
@@ -10,5 +11,5 @@ import { SkillItemComponent } from '../skills/skill-item/skill-item.component';
 	styleUrl: './skillset.component.scss',
 })
 export class SkillsetComponent {
-
+	lang = inject(LanguageService);
 }

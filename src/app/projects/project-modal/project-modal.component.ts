@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
 import { ButtonComponent } from '../../button/button.component';
 import { Project } from '../project.model';
+import { LanguageService } from '../../i18n/language.service';
 
 @Component({
   standalone: true,
@@ -11,6 +12,8 @@ import { Project } from '../project.model';
   styleUrl: './project-modal.component.scss'
 })
 export class ProjectModalComponent {
+  lang = inject(LanguageService);
+
   @Input() project!: Project;
   @Input() index!: number;
   @Input() total!: number;

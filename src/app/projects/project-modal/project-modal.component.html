@@ -5,7 +5,7 @@
 	</section>
 	<section class="info">
 		<div class="about">
-			<h3>What is this project about?</h3>
+			<h3>{{ lang.t().projects.modalAbout }}</h3>
 			<p>{{ project.description }}</p>
 		</div>
 
@@ -34,7 +34,7 @@
 	<button (click)="onClose()"></button>
 
 	<div class="next" (click)="next()">
-		<span>Next project</span>
+		<span>{{ lang.t().projects.next }}</span>
 		<img src="assets/img/buttons/arrow-right-green.png" />
 	</div>
 </div>

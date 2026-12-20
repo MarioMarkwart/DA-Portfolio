@@ -1,21 +1,17 @@
+@let t = lang.t();
 <div class="image-container">
-	<img src="assets/img/portrait.png" alt="Hauptbild" />
+	<img src="assets/img/portrait.png" alt="Mario Markwart" />
 </div>
 
 <app-infobox
-	topic="Who I am"
+	[topic]="t.about.topic"
 	width="568px"
 	height="auto"
-	title="About me"
+	[title]="t.about.title"
 	offsetY="100"
-	description="Hey there, I'm Mario! Write some information about yourself that is IT related. Why are you passionate about coding? What is your source of inspiration for improving your programming skills?"
-	location="Germany"
-	openMinded="Ich habe Erfahrung in der Entwicklung von Webanwendungen mit Angular
-			und TypeScript. Ich bin immer auf der Suche nach neuen
-			Herausforderungen und Möglichkeiten, meine Fähigkeiten
-			weiterzuentwickeln."
-	problemSolving="Ich bin ein kreativer Problemlöser mit einem
-			analytischen Denkansatz. Ich liebe es, komplexe Probleme zu
-			lösen und innovative Lösungen zu finden."
+	[description]="t.about.description"
+	[location]="t.about.location"
+	[openMinded]="t.about.openMinded"
+	[problemSolving]="t.about.problemSolving"
 >
 </app-infobox>

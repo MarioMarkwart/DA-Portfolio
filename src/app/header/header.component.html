@@ -1,12 +1,13 @@
+@let t = lang.t();
 <div class="left">
-	<div class="language-switch" (click)="toggleLanguage()">
-		<div [class.active]="currentLang === 'en'">EN</div>
-		<div [class.active]="currentLang === 'de'">DE</div>
+	<div class="language-switch" (click)="lang.toggle()">
+		<div [class.active]="lang.lang() === 'en'">EN</div>
+		<div [class.active]="lang.lang() === 'de'">DE</div>
 	</div>
 	<div class="anchors">
-		<a href="#about">{{ translations[currentLang].about }}</a>
-		<a href="#skills">{{ translations[currentLang].skills }}</a>
-		<a href="#projects">{{ translations[currentLang].projects }}</a>
+		<a href="#about">{{ t.header.about }}</a>
+		<a href="#skills">{{ t.header.skills }}</a>
+		<a href="#projects">{{ t.header.projects }}</a>
 	</div>
 </div>
 <div class="right">
