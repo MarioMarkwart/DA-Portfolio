@@ -2,7 +2,7 @@
 	display: flex;
 	align-items: center;
 	position: absolute;
-	bottom: 100px;
+	bottom: -10px; // Band sitzt ganz unten, die linke Seite ragt leicht über den Rand (wie in der Vorlage)
 	// etwas breiter als der Bildschirm, damit die gedrehten Ecken nicht sichtbar sind
 	left: -5%;
 	width: 110%;
@@ -17,7 +17,7 @@
 .marquee {
 	display: flex;
 	width: max-content;
-	animation: marquee-animation 20s linear infinite;
+	animation: marquee-animation 14s linear infinite;
 }
 
 .marquee-content {

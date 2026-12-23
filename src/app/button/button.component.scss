@@ -1,29 +1,37 @@
-﻿@use '../../styles.scss' as styles;
+@use '../../styles.scss' as styles;
 
-@mixin button-animation($color: #3dcfb6) {
-	animation: slideText 2s linear infinite;
+// Nachgebaut nach dem Figma-Prototyp:
+// Solange die Maus auf dem Button liegt, läuft der Text in einer Schleife durch:
+// fährt (grün) nach links raus, kurze Pause, kommt von rechts wieder rein und läuft gleichmäßig wieder links raus.
+// Maus weg: der Text läuft (weiß) von links wieder rein.
 
-	@keyframes slideText {
-		0% {
-			transform: translateX(0);
-		}
-		40% {
-			color: $color;
-		}
-		50% {
-			transform: translateX(-200%);
-			color: $color;
-		}
-		55%{
-			transform: translateY(100px)
-		}
-		60% {
-			transform: translateX(200%);
-			color: $color;
-		}
-		100% {
-			transform: translateX(0);
-		}
+// erster Durchgang: Text fährt aus der Mitte nach links raus
+@keyframes textOut {
+	from {
+		transform: translateX(0);
+	}
+	to {
+		transform: translateX(-130%);
+	}
+}
+
+// danach Endlosschleife: von rechts nach links durch den Button, dann ca. 1,3 s Pause
+@keyframes textLoop {
+	0% {
+		transform: translateX(120%);
+	}
+	57%,
+	100% {
+		transform: translateX(-130%);
+	}
+}
+
+@keyframes textLeave {
+	from {
+		transform: translateX(-130%);
+	}
+	to {
+		transform: translateX(0);
 	}
 }
 
@@ -59,16 +67,20 @@ button {
 		display: inline-block;
 	}
 
-	&:hover {
+	&.hovering {
 		transition: border-color 0.5s ease;
 		border-color: styles.$mainHighlightColor;
 
 		span {
-			@include button-animation();
-
-			&:nth-child(n) {
-				animation-delay: calc(0.1s * (n - 1));
-			}
+			color: styles.$mainHighlightColor;
+			animation:
+				textOut 0.6s ease-in forwards,
+				textLoop 3s linear 1.6s infinite;
 		}
+	}
+
+	&.leaving span {
+		transition: none;
+		animation: textLeave 0.4s ease-out forwards;
 	}
 }

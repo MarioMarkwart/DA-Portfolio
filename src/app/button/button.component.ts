@@ -13,6 +13,9 @@ export class ButtonComponent {
 	@Input() externalLink: boolean = false;
 	@Output() clicked = new EventEmitter<void>();
 
+	// 'idle' = nichts passiert (kein Animations-Flackern beim Laden), 'hover' / 'leave' = Maus drauf / wieder weg
+	state: 'idle' | 'hover' | 'leave' = 'idle';
+
 	handleClick() {
 		if (this.link) {
 			if (this.externalLink) {

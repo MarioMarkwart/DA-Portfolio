@@ -59,19 +59,33 @@
 			height: 60px;
 			border: 1px solid #3dcfb6;
 			border-radius: 20px;
-			color: #3dcfb6;
+			color: #fff;
 			font-size: 20px;
-			transition: background-color 0.2s ease;
+
+			// Pfeil wippt dauerhaft auf und ab (wie im Prototyp)
+			.arrow {
+				display: inline-block;
+				animation: bounceArrow 1.4s ease-in-out infinite;
+			}
 		}
 
+		// Abstand zwischen Pill und Linie, Linie grün
 		.line {
 			width: 1px;
-			height: 160px;
+			height: 210px;
+			margin-top: 30px;
 			background: #3dcfb6;
 		}
 
-		&:hover .pill {
-			background-color: rgba(61, 207, 182, 0.2);
+	}
+
+	@keyframes bounceArrow {
+		0%,
+		100% {
+			transform: translateY(0);
+		}
+		50% {
+			transform: translateY(10px);
 		}
 	}
 
@@ -86,11 +100,43 @@
 		gap: 16px;
 
 		a {
+			position: relative;
 			display: flex;
-			transition: opacity 0.2s ease;
+			transition: color 0.2s ease;
+		}
+
+		// Icons: grün; beim Hover weiß mit einem kleinen grünen Punkt rechts daneben
+		.icon-link {
+			img {
+				transition: filter 0.2s ease;
+			}
+
+			.dot {
+				position: absolute;
+				left: calc(100% + 11px);
+				top: 50%;
+				width: 8px;
+				height: 8px;
+				margin-top: -4px;
+				border-radius: 50%;
+				background: #3dcfb6;
+				opacity: 0;
+				visibility: hidden;
+				pointer-events: none;
+				transition:
+					opacity 0.2s ease,
+					visibility 0.2s;
+			}
 
 			&:hover {
-				opacity: 0.7;
+				img {
+					filter: brightness(0) invert(1);
+				}
+
+				.dot {
+					opacity: 1;
+					visibility: visible;
+				}
 			}
 		}
 
@@ -103,14 +149,18 @@
 			letter-spacing: 0.05em;
 			text-decoration: none;
 			margin-bottom: 8px;
+
+			&:hover {
+				color: #3dcfb6;
+			}
 		}
 
 		// Die Linie läuft hinter dem Marquee-Band bis zum unteren Rand.
 		// Sie ist so lang, dass die Icons darüber und nicht unter dem ansteigenden Band sitzen.
 		.line {
 			width: 1px;
-			height: 280px;
-			background: #fff;
+			height: 145px;
+			background: #3dcfb6;
 		}
 	}
 }
